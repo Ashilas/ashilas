@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+ xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+ xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+ id="Definitions_ITServiceRequest" targetNamespace="http://example.com/bpmn">
+  <process id="ITServiceRequest" name="IT Service Request" isExecutable="false">
+    <startEvent id="S3_Start" name="Employee Reports IT Problem"/>
+    <task id="S3_Submit" name="Submit IT Support Request"/>
+    <task id="S3_Register" name="Register Request"/>
+    <task id="S3_Severity" name="Check Problem Severity"/>
+    <exclusiveGateway id="S3_SeverityG" name="Severity?"/>
+    <task id="S3_AssignTech" name="Assign to Support Technician"/>
+    <task id="S3_AssignSenior" name="Assign to Senior Technician"/>
+    <task id="S3_Investigate" name="Investigate Problem"/>
+    <exclusiveGateway id="S3_Resolvable" name="Can Be Resolved Internally?"/>
+    <task id="S3_Fix" name="Fix Problem"/>
+    <task id="S3_Escalate" name="Escalate to External Service Provider"/>
+    <task id="S3_Update" name="Update Request Status"/>
+    <task id="S3_Notify" name="Send Resolution Notification"/>
+    <endEvent id="S3_End" name="Request Resolved"/>
+    <sequenceFlow id="H1" sourceRef="S3_Start" targetRef="S3_Submit"/>
+    <sequenceFlow id="H2" sourceRef="S3_Submit" targetRef="S3_Register"/>
+    <sequenceFlow id="H3" sourceRef="S3_Register" targetRef="S3_Severity"/>
+    <sequenceFlow id="H4" sourceRef="S3_Severity" targetRef="S3_SeverityG"/>
+    <sequenceFlow id="H5" sourceRef="S3_SeverityG" targetRef="S3_AssignTech" name="Low"/>
+    <sequenceFlow id="H6" sourceRef="S3_SeverityG" targetRef="S3_AssignSenior" name="High"/>
+    <sequenceFlow id="H7" sourceRef="S3_AssignTech" targetRef="S3_Investigate"/>
+    <sequenceFlow id="H8" sourceRef="S3_AssignSenior" targetRef="S3_Investigate"/>
+    <sequenceFlow id="H9" sourceRef="S3_Investigate" targetRef="S3_Resolvable"/>
+    <sequenceFlow id="H10" sourceRef="S3_Resolvable" targetRef="S3_Fix" name="Yes"/>
+    <sequenceFlow id="H11" sourceRef="S3_Resolvable" targetRef="S3_Escalate" name="No"/>
+    <sequenceFlow id="H12" sourceRef="S3_Fix" targetRef="S3_Update"/>
+    <sequenceFlow id="H13" sourceRef="S3_Escalate" targetRef="S3_Update"/>
+    <sequenceFlow id="H14" sourceRef="S3_Update" targetRef="S3_Notify"/>
+    <sequenceFlow id="H15" sourceRef="S3_Notify" targetRef="S3_End"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ITServiceRequest">
+    <bpmndi:BPMNPlane id="BPMNPlane_ITServiceRequest" bpmnElement="ITServiceRequest">
+      <bpmndi:BPMNShape id="Shape_S3_Start" bpmnElement="S3_Start"><dc:Bounds x="50" y="180" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Submit" bpmnElement="S3_Submit"><dc:Bounds x="110" y="165" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Register" bpmnElement="S3_Register"><dc:Bounds x="290" y="165" width="140" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Severity" bpmnElement="S3_Severity"><dc:Bounds x="460" y="165" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_SeverityG" bpmnElement="S3_SeverityG"><dc:Bounds x="640" y="180" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_AssignTech" bpmnElement="S3_AssignTech"><dc:Bounds x="750" y="90" width="160" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_AssignSenior" bpmnElement="S3_AssignSenior"><dc:Bounds x="750" y="270" width="160" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Investigate" bpmnElement="S3_Investigate"><dc:Bounds x="950" y="165" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Resolvable" bpmnElement="S3_Resolvable"><dc:Bounds x="1130" y="180" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Fix" bpmnElement="S3_Fix"><dc:Bounds x="1230" y="90" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Escalate" bpmnElement="S3_Escalate"><dc:Bounds x="1230" y="270" width="190" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Update" bpmnElement="S3_Update"><dc:Bounds x="1450" y="165" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_Notify" bpmnElement="S3_Notify"><dc:Bounds x="1630" y="165" width="180" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S3_End" bpmnElement="S3_End"><dc:Bounds x="1850" y="182" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_H1" bpmnElement="H1"><di:waypoint x="86" y="198"/><di:waypoint x="110" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H2" bpmnElement="H2"><di:waypoint x="260" y="200"/><di:waypoint x="290" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H3" bpmnElement="H3"><di:waypoint x="430" y="200"/><di:waypoint x="460" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H4" bpmnElement="H4"><di:waypoint x="610" y="200"/><di:waypoint x="640" y="205"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H5" bpmnElement="H5"><di:waypoint x="690" y="195"/><di:waypoint x="750" y="125"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H6" bpmnElement="H6"><di:waypoint x="690" y="215"/><di:waypoint x="750" y="305"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H7" bpmnElement="H7"><di:waypoint x="910" y="125"/><di:waypoint x="950" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H8" bpmnElement="H8"><di:waypoint x="910" y="305"/><di:waypoint x="950" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H9" bpmnElement="H9"><di:waypoint x="1100" y="200"/><di:waypoint x="1130" y="205"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H10" bpmnElement="H10"><di:waypoint x="1180" y="195"/><di:waypoint x="1230" y="125"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H11" bpmnElement="H11"><di:waypoint x="1180" y="215"/><di:waypoint x="1230" y="305"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H12" bpmnElement="H12"><di:waypoint x="1350" y="125"/><di:waypoint x="1450" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H13" bpmnElement="H13"><di:waypoint x="1420" y="305"/><di:waypoint x="1450" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H14" bpmnElement="H14"><di:waypoint x="1600" y="200"/><di:waypoint x="1630" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_H15" bpmnElement="H15"><di:waypoint x="1810" y="200"/><di:waypoint x="1850" y="200"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

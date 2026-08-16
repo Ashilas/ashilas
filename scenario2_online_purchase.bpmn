@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+ xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+ xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+ id="Definitions_OnlinePurchaseOrder" targetNamespace="http://example.com/bpmn">
+  <process id="OnlinePurchaseOrder" name="Online Purchase Order Processing" isExecutable="false">
+    <startEvent id="S2_Start" name="Customer Places Order"/>
+    <task id="S2_Check" name="Check Product Availability"/>
+    <exclusiveGateway id="S2_Avail" name="Product Available?"/>
+    <task id="S2_StockOut" name="Notify Out of Stock"/>
+    <endEvent id="S2_EndO" name="Out of Stock"/>
+    <task id="S2_Payment" name="Process Payment"/>
+    <exclusiveGateway id="S2_Paid" name="Payment Successful?"/>
+    <task id="S2_Fail" name="Notify Payment Failure"/>
+    <endEvent id="S2_EndF" name="Payment Failed"/>
+    <task id="S2_Confirm" name="Confirm Order"/>
+    <task id="S2_Prepare" name="Prepare Product for Shipment"/>
+    <task id="S2_Ship" name="Ship Order"/>
+    <task id="S2_ConfirmShip" name="Send Shipping Confirmation"/>
+    <endEvent id="S2_End" name="Order Complete"/>
+    <sequenceFlow id="G1" sourceRef="S2_Start" targetRef="S2_Check"/>
+    <sequenceFlow id="G2" sourceRef="S2_Check" targetRef="S2_Avail"/>
+    <sequenceFlow id="G3" sourceRef="S2_Avail" targetRef="S2_StockOut" name="No"/>
+    <sequenceFlow id="G4" sourceRef="S2_StockOut" targetRef="S2_EndO"/>
+    <sequenceFlow id="G5" sourceRef="S2_Avail" targetRef="S2_Payment" name="Yes"/>
+    <sequenceFlow id="G6" sourceRef="S2_Payment" targetRef="S2_Paid"/>
+    <sequenceFlow id="G7" sourceRef="S2_Paid" targetRef="S2_Fail" name="No"/>
+    <sequenceFlow id="G8" sourceRef="S2_Fail" targetRef="S2_EndF"/>
+    <sequenceFlow id="G9" sourceRef="S2_Paid" targetRef="S2_Confirm" name="Yes"/>
+    <sequenceFlow id="G10" sourceRef="S2_Confirm" targetRef="S2_Prepare"/>
+    <sequenceFlow id="G11" sourceRef="S2_Prepare" targetRef="S2_Ship"/>
+    <sequenceFlow id="G12" sourceRef="S2_Ship" targetRef="S2_ConfirmShip"/>
+    <sequenceFlow id="G13" sourceRef="S2_ConfirmShip" targetRef="S2_End"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_OnlinePurchaseOrder">
+    <bpmndi:BPMNPlane id="BPMNPlane_OnlinePurchaseOrder" bpmnElement="OnlinePurchaseOrder">
+      <bpmndi:BPMNShape id="Shape_S2_Start" bpmnElement="S2_Start"><dc:Bounds x="50" y="180" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Check" bpmnElement="S2_Check"><dc:Bounds x="120" y="165" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Avail" bpmnElement="S2_Avail"><dc:Bounds x="310" y="180" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_StockOut" bpmnElement="S2_StockOut"><dc:Bounds x="410" y="290" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_EndO" bpmnElement="S2_EndO"><dc:Bounds x="590" y="307" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Payment" bpmnElement="S2_Payment"><dc:Bounds x="410" y="165" width="130" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Paid" bpmnElement="S2_Paid"><dc:Bounds x="580" y="180" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Fail" bpmnElement="S2_Fail"><dc:Bounds x="680" y="290" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_EndF" bpmnElement="S2_EndF"><dc:Bounds x="860" y="307" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Confirm" bpmnElement="S2_Confirm"><dc:Bounds x="680" y="70" width="130" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Prepare" bpmnElement="S2_Prepare"><dc:Bounds x="850" y="70" width="170" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_Ship" bpmnElement="S2_Ship"><dc:Bounds x="1060" y="70" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_ConfirmShip" bpmnElement="S2_ConfirmShip"><dc:Bounds x="1220" y="70" width="180" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_S2_End" bpmnElement="S2_End"><dc:Bounds x="1430" y="87" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_G1" bpmnElement="G1"><di:waypoint x="86" y="198"/><di:waypoint x="120" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G2" bpmnElement="G2"><di:waypoint x="270" y="200"/><di:waypoint x="310" y="205"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G3" bpmnElement="G3"><di:waypoint x="360" y="230"/><di:waypoint x="410" y="325"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G4" bpmnElement="G4"><di:waypoint x="560" y="325"/><di:waypoint x="590" y="325"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G5" bpmnElement="G5"><di:waypoint x="360" y="200"/><di:waypoint x="410" y="200"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G6" bpmnElement="G6"><di:waypoint x="540" y="200"/><di:waypoint x="580" y="205"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G7" bpmnElement="G7"><di:waypoint x="630" y="225"/><di:waypoint x="680" y="325"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G8" bpmnElement="G8"><di:waypoint x="830" y="325"/><di:waypoint x="860" y="325"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G9" bpmnElement="G9"><di:waypoint x="630" y="190"/><di:waypoint x="680" y="105"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G10" bpmnElement="G10"><di:waypoint x="810" y="105"/><di:waypoint x="850" y="105"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G11" bpmnElement="G11"><di:waypoint x="1020" y="105"/><di:waypoint x="1060" y="105"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G12" bpmnElement="G12"><di:waypoint x="1180" y="105"/><di:waypoint x="1220" y="105"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_G13" bpmnElement="G13"><di:waypoint x="1400" y="105"/><di:waypoint x="1430" y="105"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
